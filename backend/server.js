@@ -128,10 +128,13 @@ app.delete('/questoes/:id', async (req, res) => {
     res.json({ mensagem: 'Questão excluída!' });
 });
 
-// INICIAR SERVIDOR
-const PORT = process.env.PORT || 3000;
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`Servidor funcionando na porta ${PORT}`);
-    console.log('Backend conectado ao Supabase!');
-});
+    app.listen(PORT, () => {
+        console.log(`Servidor funcionando na porta ${PORT}`);
+        console.log('Backend conectado ao Supabase!');
+    });
+}
+
+module.exports = app;
