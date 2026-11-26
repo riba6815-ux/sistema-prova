@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Provas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div>
+            <h1>📚 Sistema de Provas</h1>
+            <p>Gerencie suas provas e questões</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="dashboard">
+            <div class="stat-card">
+                <span>Total de questões</span>
+                <h2 id="totalQuestoes">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Matérias cadastradas</span>
+                <h2 id="totalMaterias">0</h2>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2 id="tituloFormulario">Cadastrar questão</h2>
+
+            <form id="formQuestao">
+
+                <input type="hidden" id="questaoId">
+
+                <label for="materia">Matéria</label>
+                <input type="text" id="materia"
+                    placeholder="Ex: Raciocínio Lógico" required>
+
+                <label for="prova">Nome da prova / banca</label>
+                <input type="text" id="prova"
+                    placeholder="Ex: AOCP - FUNPRESP-JUD 2021">
+
+                <label for="pergunta">Enunciado da questão</label>
+                <textarea id="pergunta"
+                    placeholder="Digite o enunciado..."
+                    required></textarea>
+
+                <label>Alternativas</label>
+
+                <input type="text" id="alternativaA"
+                    placeholder="Alternativa A" required>
+
+                <input type="text" id="alternativaB"
+                    placeholder="Alternativa B" required>
+
+                <input type="text" id="alternativaC"
+                    placeholder="Alternativa C" required>
+
+                <input type="text" id="alternativaD"
+                    placeholder="Alternativa D" required>
+
+                <input type="text" id="alternativaE"
+                    placeholder="Alternativa E" required>
+
+                <label for="gabarito">Resposta correta</label>
+                <select id="gabarito" required>
+                    <option value="">Selecione</option>
+                    <option value="A">Alternativa A</option>
+                    <option value="B">Alternativa B</option>
+                    <option value="C">Alternativa C</option>
+                    <option value="D">Alternativa D</option>
+                    <option value="E">Alternativa E</option>
+                </select>
+
+                <label for="explicacao">Comentário / Explicação</label>
+                <textarea id="explicacao"
+                    placeholder="Explique a resolução da questão..."></textarea>
+
+                <div class="form-buttons">
+                    <button type="submit" id="btnSalvar">
+                        Salvar questão
+                    </button>
+
+                    <button type="button" id="btnCancelar"
+                        class="btn-cancelar" hidden>
+                        Cancelar edição
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Questões cadastradas</h2>
+
+            <div class="filtros">
+                <input type="search" id="pesquisa"
+                    placeholder="Pesquisar questão ou matéria...">
+
+                <select id="filtroMateria">
+                    <option value="">Todas as matérias</option>
+                </select>
+            </div>
+
+            <div id="listaQuestoes" class="lista-questoes">
+                <p class="vazio">Nenhuma questão cadastrada.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 - Sistema de Gerenciamento de Provas</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
